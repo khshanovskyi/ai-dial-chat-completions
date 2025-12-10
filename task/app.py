@@ -1,6 +1,7 @@
 import asyncio
 
 from task.clients.client import DialClient
+from task.clients.custom_client import CustomDialClient
 from task.constants import DEFAULT_SYSTEM_PROMPT
 from task.models.conversation import Conversation
 from task.models.message import Message
@@ -9,7 +10,8 @@ from task.models.role import Role
 
 async def start(stream: bool) -> None:
     # 1.1. Create DialClient with deployment_name gpt-4
-    client = DialClient(deployment_name="gpt-4")
+    # client = DialClient(deployment_name="gpt-4")
+    client = CustomDialClient(deployment_name="gpt-4")
     
     # 2. Create Conversation object
     conversation = Conversation()
@@ -44,5 +46,5 @@ async def start(stream: bool) -> None:
 
 
 asyncio.run(
-    start(False)
+    start(True)
 )
