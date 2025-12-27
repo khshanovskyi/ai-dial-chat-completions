@@ -25,7 +25,7 @@ class DialClient(BaseClient):
         response = self._client.chat.completions.create(
             deployment_name=self._deployment_name,
             stream=False,
-            messages=[msg.to_dict() for msg in messages],
+            messages=[message.to_dict() for message in messages],
         )
 
         if choices := response.choices:
@@ -39,7 +39,7 @@ class DialClient(BaseClient):
         responses = await self._async_client.chat.completions.create(
             deployment_name=self._deployment_name,
             stream=True,
-            messages=[msg.to_dict() for msg in messages],
+            messages=[message.to_dict() for message in messages],
         )
 
         answers = [""]
