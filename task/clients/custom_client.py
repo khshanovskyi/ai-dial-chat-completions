@@ -49,7 +49,7 @@ class CustomDialClient(BaseClient):
         }
 
         answers = []
-        
+
         async with aiohttp.ClientSession() as session:
             async with session.post(url=self._endpoint, headers=self._headers, json=request_data) as response:
                 if response.status == 200:
