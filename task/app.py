@@ -1,6 +1,7 @@
 import asyncio
 
 from task.clients.client import DialClient
+from task.clients.client import DialClient as CustomDialClient
 from task.constants import DEFAULT_SYSTEM_PROMPT
 from task.models.conversation import Conversation
 from task.models.message import Message
@@ -13,7 +14,7 @@ async def start(stream: bool) -> None:
     
     # 1.2. TODO: Uncomment to use CustomDialClient instead
     # from task.clients.custom_client import DialClient as CustomDialClient
-    # client = CustomDialClient(deployment_name="gpt-4.1-2025-04-14")
+    client = CustomDialClient(deployment_name="gpt-4o")
     
     # 2. Create Conversation object
     conversation = Conversation()
@@ -50,7 +51,6 @@ async def start(stream: bool) -> None:
             response = await client.stream_completion(conversation.get_messages())
         else:
             response = client.get_completion(conversation.get_messages())
-            print(response.content)
         
         # 8. Add generated message to history
         conversation.add_message(response)
