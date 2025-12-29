@@ -8,24 +8,53 @@ from task.models.role import Role
 
 
 async def start(stream: bool) -> None:
-    #TODO:
     # 1.1. Create DialClient
-    # (you can get available deployment_name via https://ai-proxy.lab.epam.com/openai/models
-    #  you can import Postman collection to make a request, file in the project root `dial-basics.postman_collection.json`
-    #  don't forget to add your API_KEY)
-    # 1.2. Create CustomDialClient
+    client = DialClient(deployment_name="gpt-4o")
+    
+    # 1.2. TODO: Uncomment to use CustomDialClient instead
+    # from task.clients.custom_client import DialClient as CustomDialClient
+    # client = CustomDialClient(deployment_name="gpt-4.1-2025-04-14")
+    
     # 2. Create Conversation object
-    # 3. Get System prompt from console or use default -> constants.DEFAULT_SYSTEM_PROMPT and add to conversation
-    #    messages.
-    # 4. Use infinite cycle (while True) and get yser message from console
-    # 5. If user message is `exit` then stop the loop
-    # 6. Add user message to conversation history (role 'user')
-    # 7. If `stream` param is true -> call DialClient#stream_completion()
-    #    else -> call DialClient#get_completion()
-    # 8. Add generated message to history
-    # 9. Test it with DialClient and CustomDialClient
-    # 10. In CustomDialClient add print of whole request and response to see what you send and what you get in response
-    raise NotImplementedError
+    conversation = Conversation()
+    
+    # 3. Get System prompt from console or use default
+    print("Enter system prompt (or press Enter to use default):")
+    system_prompt_input = input().strip()
+    system_prompt = system_prompt_input if system_prompt_input else DEFAULT_SYSTEM_PROMPT
+    conversation.add_message(Message(role=Role.SYSTEM, content=system_prompt))
+    
+    print(f"\nUsing system prompt: {system_prompt}")
+    print("Chat started! Type 'exit' to quit.\n")
+    
+    # 4. Infinite cycle to get user message from console
+    while True:
+        # Get user input
+        print("You: ", end="")
+        user_input = input().strip()
+        
+        # 5. If user message is 'exit' then stop the loop
+        if user_input.lower() == "exit":
+            print("Goodbye!")
+            break
+        
+        if not user_input:
+            continue
+        
+        # 6. Add user message to conversation history
+        conversation.add_message(Message(role=Role.USER, content=user_input))
+        
+        # 7. Call stream_completion() or get_completion() based on stream param
+        print("Assistant: ", end="")
+        if stream:
+            response = await client.stream_completion(conversation.get_messages())
+        else:
+            response = client.get_completion(conversation.get_messages())
+            print(response.content)
+        
+        # 8. Add generated message to history
+        conversation.add_message(response)
+        print()
 
 
 asyncio.run(
