@@ -84,6 +84,22 @@ Implement these methods following the TODO comments:
     python -m task.app
     ```
 
+**Command-line arguments:**
+```bash
+# View all options
+python -m task.app --help
+
+python -m task.app --stream
+
+python -m task.app --no-stream
+
+python -m task.app --custom
+
+python -m task.app --aidial
+
+python -m task.app --no-stream --aidial
+```
+
 ## 🔍 API Reference
 
 ### DIAL Endpoint
